@@ -3,12 +3,9 @@ const invertButton = document.getElementById("invert-button");
 const panelButton = document.getElementById("panel-button");
 const notificationButton = document.getElementById("notification-button");
 const downloadButton = document.getElementById("download-button");
+const savedTextButton = document.getElementById("saved-text-button");
+const guideButton = document.getElementById("guide-button");
 const tabCount = document.getElementById("tab-count");
-const badgeTextInput = document.getElementById("badge-text");
-const badgeColorInput = document.getElementById("badge-color");
-const setBadgeButton = document.getElementById("set-badge-button");
-const tabCountBadgeButton = document.getElementById("tab-count-badge-button");
-const clearBadgeButton = document.getElementById("clear-badge-button");
 
 invertButton.addEventListener("click", async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -52,40 +49,18 @@ downloadButton.addEventListener("click", async () => {
   status.textContent = "Sample download requested.";
 });
 
+savedTextButton.addEventListener("click", () => {
+  chrome.runtime.openOptionsPage();
+});
+
+guideButton.addEventListener("click", async () => {
+  await chrome.tabs.create({
+    url: chrome.runtime.getURL("guide/guide.html")
+  });
+  window.close();
+});
+
 chrome.tabs.query({}).then((tabs) => {
-  tabCount.textContent = `${tabs.length} tab${tabs.length === 1 ? "" : "s"} open.`;
+  tabCount.textContent = `${tabs.length} tabs`;
 });
 
-async function updateBadge(text) {
-  const color = badgeColorInput.value;
-  const response = await chrome.runtime.sendMessage({
-    type: "SET_BADGE",
-    text,
-    color
-  });
-
-  if (!response?.ok) {
-    status.textContent = `Badge update failed: ${response?.error || "unknown error"}`;
-    return;
-  }
-
-  await chrome.storage.sync.set({
-    badgeText: text,
-    badgeColor: color
-  });
-  badgeTextInput.value = text;
-  status.textContent = text ? `Badge set to "${text}".` : "Badge cleared.";
-}
-
-setBadgeButton.addEventListener("click", () => updateBadge(badgeTextInput.value.trim()));
-clearBadgeButton.addEventListener("click", () => updateBadge(""));
-tabCountBadgeButton.addEventListener("click", async () => {
-  const tabs = await chrome.tabs.query({});
-  const count = tabs.length > 999 ? "999+" : String(tabs.length);
-  await updateBadge(count);
-});
-
-chrome.storage.sync.get({ badgeText: "HI", badgeColor: "#1a73e8" }).then((settings) => {
-  badgeTextInput.value = settings.badgeText;
-  badgeColorInput.value = settings.badgeColor;
-});

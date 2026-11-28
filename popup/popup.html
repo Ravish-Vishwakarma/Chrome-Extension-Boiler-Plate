@@ -8,25 +8,20 @@
   </head>
   <body>
     <main>
+      <header class="popup-header">
         <h1>Extension Boilerplate</h1>
-        <p id="status">Your extension is ready.</p>
-        <p id="tab-count">Counting open tabs...</p>
-        <section class="badge-controls" aria-labelledby="badge-heading">
-          <h2 id="badge-heading">Toolbar badge</h2>
-          <label for="badge-text">Text (up to 4 characters)</label>
-          <input id="badge-text" type="text" maxlength="4" value="HI">
-          <label for="badge-color">Badge color</label>
-          <input id="badge-color" type="color" value="#1a73e8">
-          <button id="set-badge-button" type="button">Set badge</button>
-          <button id="tab-count-badge-button" type="button">Show tab count on badge</button>
-          <button id="clear-badge-button" type="button">Clear badge</button>
-        </section>
-        <div class="actions">
-          <button id="invert-button" type="button">Invert page colors</button>
-          <button id="panel-button" type="button">Open side panel</button>
-          <button id="notification-button" type="button">Show notification</button>
-          <button id="download-button" type="button">Download sample text</button>
-        </div>
+        <span id="tab-count" class="tab-count">…</span>
+      </header>
+      <p id="status" class="status" role="status" aria-live="polite">Ready</p>
+      <button id="invert-button" class="primary-button" type="button">Invert page colors</button>
+      <div class="actions">
+        <button id="panel-button" type="button">Open side panel</button>
+        <button id="notification-button" type="button">Show notification</button>
+        <button id="download-button" type="button">Download sample</button>
+        <button id="saved-text-button" type="button">Options &amp; saved text</button>
+      </div>
+      <button id="guide-button" class="guide-button" type="button">How to use this extension</button>
+      <p class="shortcut-help">Shortcuts: <kbd>Alt+Shift+E</kbd> popup · <kbd>Alt+Shift+H</kbd> invert</p>
     </main>
     <script src="popup.js"></script>
   </body>

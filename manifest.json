@@ -62,8 +62,8 @@
     },
     "toggle-inversion": {
       "suggested_key": {
-        "default": "Alt+Shift+I",
-        "mac": "Alt+Shift+I"
+        "default": "Alt+Shift+H",
+        "mac": "Alt+Shift+H"
       },
       "description": "Toggle page color inversion"
     }
