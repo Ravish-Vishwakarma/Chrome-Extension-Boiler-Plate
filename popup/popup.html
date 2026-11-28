@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Chrome Extension</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+        <h1>Extension Boilerplate</h1>
+        <p id="status">Your extension is ready.</p>
+        <p id="tab-count">Counting open tabs...</p>
+        <section class="badge-controls" aria-labelledby="badge-heading">
+          <h2 id="badge-heading">Toolbar badge</h2>
+          <label for="badge-text">Text (up to 4 characters)</label>
+          <input id="badge-text" type="text" maxlength="4" value="HI">
+          <label for="badge-color">Badge color</label>
+          <input id="badge-color" type="color" value="#1a73e8">
+          <button id="set-badge-button" type="button">Set badge</button>
+          <button id="tab-count-badge-button" type="button">Show tab count on badge</button>
+          <button id="clear-badge-button" type="button">Clear badge</button>
+        </section>
+        <div class="actions">
+          <button id="invert-button" type="button">Invert page colors</button>
+          <button id="panel-button" type="button">Open side panel</button>
+          <button id="notification-button" type="button">Show notification</button>
+          <button id="download-button" type="button">Download sample text</button>
+        </div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+body {
+  max-width: 600px;
+  margin: 40px auto;
+  font-family: system-ui, sans-serif;
+  color: #202124;
+}
+
+main {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+label:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+}
+
+input[type="text"] {
+  width: 100%;
+  max-width: 240px;
+  padding: 8px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  font: inherit;
+}
+
+input[type="color"] {
+  width: 100px;
+  height: 36px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}

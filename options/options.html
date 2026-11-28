@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Extension Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <h1>Extension Settings</h1>
+      <label>
+        <input id="enabled" type="checkbox">
+        Enable the extension
+      </label>
+      <label>
+        Highlight color
+        <input id="highlight-color" type="color" value="#fff3cd">
+      </label>
+      <label>
+        Toolbar badge text (up to 4 characters)
+        <input id="badge-text" type="text" maxlength="4" value="HI">
+      </label>
+      <label>
+        Toolbar badge color
+        <input id="badge-color" type="color" value="#1a73e8">
+      </label>
+      <p id="status" role="status"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
